@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+
+    <t t-name="bloopark.SalesCommissionDashboard" class="o_home_menu_background" >
+            <div class="container">
+                Welcome to Dashbaord
+            </div>
+    </t>
+
+</templates>

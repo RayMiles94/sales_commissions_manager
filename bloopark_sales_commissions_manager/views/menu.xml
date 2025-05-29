@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="sales_commissions_manager_root"
+              name="Commission"
+              sequence="52" />
+
+    <menuitem id="sales_commissions_manager_dashboard"
+              name="Dashboard"
+              parent="sales_commissions_manager_root"
+              action="bloopark_sales_commission_dashboard"
+              sequence="1"  />
+
+    <menuitem id="sales_commissions_manager_menu1"
+              name="Commissions"
+              parent="sales_commissions_manager_root"
+              sequence="2"  />
+
+    <menuitem id="sales_commissions_manager_menu2"
+              name="Commissions"
+              action="app_commission_action"
+              parent="sales_commissions_manager_menu1"
+              sequence="1"  />
+
+    <menuitem id="sales_commissions_manager_type"
+              name="Types"
+              action="app_commission_type_action"
+              parent="sales_commissions_manager_menu1"
+              sequence="2"  />
+
+
+</odoo>

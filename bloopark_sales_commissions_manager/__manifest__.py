@@ -12,12 +12,22 @@
     'depends': ['sale_management'],
     'data': [
         # security
-        'security/ir.model.access.csv',
         'security/group.xml',
+        'security/ir.model.access.csv',
         # views
         'views/crm_team.xml',
         'views/app_commission.xml',
+        'views/commission_dashboard.xml',
+        # menu
+        'views/menu.xml',
     ],
+    "assets": {
+        "web.assets_backend": [
+"bloopark_sales_commissions_manager/static/src/commission_dashboard/*.xml",
+"bloopark_sales_commissions_manager/static/src/commission_dashboard/*.css",
+            "bloopark_sales_commissions_manager/static/src/commission_dashboard/*.js",
+        ],
+    },
     "application": True,
     "auto_install": False
 }
