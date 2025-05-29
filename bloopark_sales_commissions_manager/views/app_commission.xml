@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="app_commission_tree" model="ir.ui.view">
+        <field name="name">app.commission.tree</field>
+        <field name="model">app.commission</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="state"/>
+                <field name="commission_type"/>
+                <field name="fix_qty"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="app_commission_form" model="ir.ui.view">
+        <field name="name">app.commission.form</field>
+        <field name="model">app.commission</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="state"/>
+                            <field name="commission_category"/>
+                        </group>
+                        <group>
+                            <field name="commission_type"/>
+                            <field name="commission_paying_type"/>
+                            <field name="commission_type"/>
+                            <field name="commission_type"/>
+                        </group>
+                    </group>
+
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+</odoo>
+

@@ -1,0 +1,57 @@
+# -*- coding: utf-8 -*-
+
+from odoo import models, fields
+
+
+class app_commission(models.Model):
+    _name = 'app.commission'
+    _description = 'Commission'
+    _inherit = ['mail.thread', 'mail.activity.mixin']
+
+
+    name = fields.Char(string="Name", required=True)
+    state = fields.Selection(name="State", selection=[('draft', 'Draft'),
+                                                      ('inactive', 'active'),
+                                                      ('invoiced', 'Invoiced'),
+                                                      ('done', 'Done')],
+                             default='draft')
+    commission_category = fields.Selection(string="Category",
+                                           selection=[('individual', 'individual'),
+                                                      ('splitting', 'Splitting commissions'),
+                                                      ('leader', 'Team Leader'),
+                                                      ('regional', 'Regional manager')],
+                                           default='draft')
+    commission_type = fields.Many2one(string="Commission type", comodel_name="app.commission.type")
+    commission_paying_type = fields.Selection(
+        selection=[("fixed", "Fixed percentage"),
+                   ("products", "By products")],
+        string="Type",
+        required=True,
+        default="fixed",
+    )
+    fix_qty = fields.Float(string="Fixed percentage", default=10)
+    sale_team = fields.Many2one(string="Sale team", comodel_name="crm.team")
+    sale_manager = fields.Many2one('team lear', comodel_name='res.users')
+    regional_manager = fields.Many2one('Regional manager', comodel_name='res.users')
+    parent = fields.Many2one(string='Parent', comodel_name='app.commission')
+    commission_lines = fields.One2many(comodel_name="app.commission.line", inverse_name="commission_id")
+
+
+class CommissionLine(models.Model):
+    _name = 'app.commission.line'
+    _description = 'Sales Commission Line'
+
+    commission_id = fields.Many2one(string="Commission", comodel_name="app.commission")
+    salesperson_id = fields.Many2one('res.users', string='Salesperson', required=True)
+    sale_id = fields.Many2one('sale.order', string='Sale', required=True)
+    commission_amount = fields.Float(string='Commission Amount')
+    commission_rate = fields.Float(string='Commission Rate (%)', default=5.0)
+
+
+class app_commission_type(models.Model):
+    _name = 'app.commission.type'
+    _description = 'Commission'
+
+    name = fields.Char(string="Type", required=True)
+
+
