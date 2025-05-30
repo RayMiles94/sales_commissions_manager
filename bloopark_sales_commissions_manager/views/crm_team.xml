@@ -7,7 +7,7 @@
         <field name="inherit_id" ref="sales_team.crm_team_view_form"/>
         <field name="arch" type="xml">
 
-            <field name="name" position="after">
+            <field name="user_id" position="after">
                 <field name="regional_manager"/>
             </field>
 

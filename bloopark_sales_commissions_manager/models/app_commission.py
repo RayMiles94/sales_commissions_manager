@@ -23,12 +23,13 @@ class app_commission(models.Model):
     commission_type = fields.Many2one(string="Commission type", comodel_name="app.commission.type")
     commission_paying_type = fields.Selection(
         selection=[("fixed", "Fixed percentage"),
-                   ("products", "By products")],
+                   ("products", "By products qty")],
         string="Type",
         required=True,
         default="fixed",
     )
     fix_qty = fields.Float(string="Fixed percentage", default=10)
+    unit_qty = fields.Float(string="percentage per qty", default=0.1)
     sale_team = fields.Many2one(string="Sale team", comodel_name="crm.team")
     saleperson = fields.Many2one(string='Sale person', comodel_name='res.users')
     sale_manager = fields.Many2one(string='team leader', comodel_name='res.users')
@@ -36,16 +37,30 @@ class app_commission(models.Model):
     parent = fields.Many2one(string='Parent', comodel_name='app.commission')
     commission_lines = fields.One2many(comodel_name="app.commission.line", inverse_name="commission_id")
 
+    def action_confirm(self):
+        self.write({ "state": "active" })
+
+    def action_done(self):
+        self.write({"state": "done"})
+
+    def action_reset(self):
+        self.write({ "state": "draft" })
 
 class CommissionLine(models.Model):
     _name = 'app.commission.line'
     _description = 'Sales Commission Line'
 
     commission_id = fields.Many2one(string="Commission", comodel_name="app.commission")
-    salesperson_id = fields.Many2one('res.users', string='Salesperson', required=True)
+    salesperson_id = fields.Many2one(comodel_name='res.users', string='beneficiary', required=True)
     sale_id = fields.Many2one('sale.order', string='Sale', required=True)
     commission_amount = fields.Float(string='Commission Amount')
     commission_rate = fields.Float(string='Commission Rate (%)', default=5.0)
+    state = fields.Selection(string="State", selection=[
+        ('sale', 'Sale Order'),
+        ('invoiced', 'Invoiced')
+    ], default='sale')
+    reason = fields.Char(string="Reason")
+    move_id = fields.Many2one(comodel_name="account.move")
 
 
 class app_commission_type(models.Model):

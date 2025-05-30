@@ -8,7 +8,7 @@
     'author': "Raouf jabri",
     'website': "https://www.bloopark.de/",
     'category': 'Sales',
-    'version': '0.1',
+    'version': '1.0',
     'depends': ['sale_management'],
     'data': [
         # security
