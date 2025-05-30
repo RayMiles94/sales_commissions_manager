@@ -28,7 +28,7 @@ class app_commission(models.Model):
         required=True,
         default="fixed",
     )
-    fix_qty = fields.Float(string="Fixed percentage", default=10)
+    fix_qty = fields.Float(string="Percentage rate", default=10)
     unit_qty = fields.Float(string="percentage per qty", default=0.1)
     sale_team = fields.Many2one(string="Sale team", comodel_name="crm.team")
     saleperson = fields.Many2one(string='Sale person', comodel_name='res.users')
@@ -46,6 +46,9 @@ class app_commission(models.Model):
     def action_reset(self):
         self.write({ "state": "draft" })
 
+    def create_invoice(self):
+        pass
+
 class CommissionLine(models.Model):
     _name = 'app.commission.line'
     _description = 'Sales Commission Line'
@@ -53,11 +56,13 @@ class CommissionLine(models.Model):
     commission_id = fields.Many2one(string="Commission", comodel_name="app.commission")
     salesperson_id = fields.Many2one(comodel_name='res.users', string='beneficiary', required=True)
     sale_id = fields.Many2one('sale.order', string='Sale', required=True)
-    commission_amount = fields.Float(string='Commission Amount')
-    commission_rate = fields.Float(string='Commission Rate (%)', default=5.0)
+    commission_amount = fields.Float(string='Amount')
+    commission_rate = fields.Float(string='Rate (%)', default=5.0)
+    sale_team = fields.Many2one(string="Sale team", comodel_name="crm.team")
     state = fields.Selection(string="State", selection=[
         ('sale', 'Sale Order'),
-        ('invoiced', 'Invoiced')
+        ('invoiced', 'Invoiced'),
+        ('done', 'Done')
     ], default='sale')
     reason = fields.Char(string="Reason")
     move_id = fields.Many2one(comodel_name="account.move")

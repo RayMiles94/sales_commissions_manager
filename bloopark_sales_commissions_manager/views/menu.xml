@@ -11,10 +11,16 @@
               action="bloopark_sales_commission_dashboard"
               sequence="1"  />
 
+    <menuitem id="app_commission_line_action_menu"
+              name="Journal"
+              parent="sales_commissions_manager_root"
+              action="app_commission_line_action"
+              sequence="2"  />
+
     <menuitem id="sales_commissions_manager_menu1"
               name="Commissions"
               parent="sales_commissions_manager_root"
-              sequence="2"  />
+              sequence="3"  />
 
     <menuitem id="sales_commissions_manager_menu2"
               name="Commissions"

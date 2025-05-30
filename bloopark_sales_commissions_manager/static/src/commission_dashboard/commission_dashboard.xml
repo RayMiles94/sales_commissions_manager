@@ -2,9 +2,29 @@
 <templates xml:space="preserve">
 
     <t t-name="bloopark.SalesCommissionDashboard" class="o_home_menu_background" >
-            <div class="container">
-                Welcome to Dashbaord
-            </div>
+            <div class="container mt16">
+    <h2>Sales Dashboard</h2>
+
+    <!-- Filter Dropdown -->
+    <div class="form-group mb-3">
+      <label for="filterSelect">Select Filter:</label>
+      <select id="filterSelect" class="form-control" onchange="updateCharts()">
+        <option value="all">All</option>
+        <option value="this_month">This Month</option>
+        <option value="last_month">Last Month</option>
+      </select>
+    </div>
+
+    <!-- Charts -->
+    <div class="row">
+      <div class="col-md-6">
+        <canvas id="barChart"></canvas>
+      </div>
+      <div class="col-md-6">
+        <canvas id="donutChart"></canvas>
+      </div>
+    </div>
+  </div>
     </t>
 
 </templates>
