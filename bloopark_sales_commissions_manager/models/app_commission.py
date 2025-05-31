@@ -8,7 +8,6 @@ class app_commission(models.Model):
     _description = 'Commission'
     _inherit = ['mail.thread', 'mail.activity.mixin']
 
-
     name = fields.Char(string="Name", required=True)
     state = fields.Selection(name="State", selection=[('draft', 'Draft'),
                                                       ('active', 'Active'),
@@ -22,8 +21,7 @@ class app_commission(models.Model):
                                            default='individual')
     commission_type = fields.Many2one(string="Commission type", comodel_name="app.commission.type")
     commission_paying_type = fields.Selection(
-        selection=[("fixed", "Fixed percentage"),
-                   ("products", "By products qty")],
+        selection=[("fixed", "Fixed percentage"), ("products", "By products qty")],
         string="Type",
         required=True,
         default="fixed",
@@ -54,7 +52,7 @@ class CommissionLine(models.Model):
     _description = 'Sales Commission Line'
 
     commission_id = fields.Many2one(string="Commission", comodel_name="app.commission")
-    salesperson_id = fields.Many2one(comodel_name='res.users', string='beneficiary', required=True)
+    commission_user_id = fields.Many2one(comodel_name='res.users', string='beneficiary', required=True)
     sale_id = fields.Many2one('sale.order', string='Sale', required=True)
     commission_amount = fields.Float(string='Amount')
     commission_rate = fields.Float(string='Rate (%)', default=5.0)
@@ -73,5 +71,3 @@ class app_commission_type(models.Model):
     _description = 'Commission'
 
     name = fields.Char(string="Type", required=True)
-
-

@@ -35,24 +35,26 @@
                     <group>
                         <group>
                             <field name="parent"/>
-
                             <field name="commission_category"/>
+                            <field name="sale_team"
+                                   invisible="commission_category == 'regional'"
+                                   required="commission_category == 'individual' or commission_category == 'leader'"/>
                             <field name="saleperson"
                                    required="commission_category == 'individual'"
-                                   invisible="commission_category != 'individual'" />
+                                   invisible="commission_category != 'individual'"
+                            />
                             <field name="sale_manager"
                                    required="commission_category == 'leader'"
                                    invisible="commission_category != 'leader'" />
                             <field name="regional_manager"
                                    required="commission_category == 'regional'"
                                    invisible="commission_category != 'regional'"/>
-                            <field name="sale_team" required="commission_category == 'individual' or commission_category == 'leader'"/>
                         </group>
                     </group>
                     <group>
                         <group>
                             <field name="commission_type"/>
-                            <field name="commission_paying_type"/>
+                            <field name="commission_paying_type" invisible="commission_category != 'individual'" />
                             <field name="fix_qty"   invisible="commission_paying_type != 'fixed'" />
                             <field name="unit_qty"  invisible="commission_paying_type != 'products'" />
                         </group>
@@ -61,7 +63,7 @@
                         <page name="commission_list" string="Commission values">
                             <field name="commission_lines" nolabel="1"  options="{'no_quick_create': True, 'no_create_edit': True, 'no_open': True}">
                                 <list>
-                                    <field name="salesperson_id"/>
+                                    <field name="commission_user_id"/>
                                     <field name="commission_rate"/>
                                     <field name="commission_amount"/>
                                     <field name="state"/>
@@ -122,7 +124,7 @@
         <field name="model">app.commission.line</field>
         <field name="arch" type="xml">
             <list>
-                <field name="salesperson_id"/>
+                <field name="commission_user_id"/>
                 <field name="commission_rate"/>
                 <field name="commission_amount"/>
                 <field name="state"/>

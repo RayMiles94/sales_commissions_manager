@@ -15,6 +15,7 @@
         'security/group.xml',
         'security/ir.model.access.csv',
         # views
+        'views/res_users.xml',
         'views/crm_team.xml',
         'views/app_commission.xml',
         'views/commission_dashboard.xml',

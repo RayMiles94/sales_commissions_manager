@@ -2,29 +2,64 @@
 <templates xml:space="preserve">
 
     <t t-name="bloopark.SalesCommissionDashboard" class="o_home_menu_background" >
-            <div class="container mt16">
-    <h2>Sales Dashboard</h2>
+        <div class="container py-4">
+          <div class="row mb-3">
+            <div class="col-12 text-center">
+              <h2 class="fw-bold">Sales Commissions Dashboard</h2>
+              <p class="text-muted">Visual breakdown of commissions across teams and time</p>
+            </div>
+          </div>
 
-    <!-- Filter Dropdown -->
-    <div class="form-group mb-3">
-      <label for="filterSelect">Select Filter:</label>
-      <select id="filterSelect" class="form-control" onchange="updateCharts()">
-        <option value="all">All</option>
-        <option value="this_month">This Month</option>
-        <option value="last_month">Last Month</option>
-      </select>
-    </div>
+          <!-- Filters -->
+          <div class="row mb-4 align-items-end g-3">
+            <div class="col-md-4">
+              <label class="form-label">Start Date</label>
+              <input type="date" class="form-control" name="startDate" />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">End Date</label>
+              <input type="date" class="form-control" name="endDate" />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Commission Type</label>
+              <select class="form-select" name="commissionType">
+                <option value="">All Types</option>
+                <option value="individual">Individual</option>
+                <option value="leader">Leader</option>
+                <option value="regional">Regional</option>
+              </select>
+            </div>
+          </div>
 
-    <!-- Charts -->
-    <div class="row">
-      <div class="col-md-6">
-        <canvas id="barChart"></canvas>
-      </div>
-      <div class="col-md-6">
-        <canvas id="donutChart"></canvas>
-      </div>
-    </div>
-  </div>
+          <!-- Charts -->
+          <div class="row g-4">
+            <!-- Donut Chart -->
+            <div class="col-md-6">
+              <div class="card shadow-sm rounded-3">
+                <div class="card-body">
+                  <h5 class="card-title text-center">Commission Distribution</h5>
+                  <div class="chart-container" style="height: 300px;">
+                    <canvas class="w-100 h-100" id="donutChart"></canvas>
+                  </div>
+                  <p class="text-muted text-center mt-2">By Salesperson or Team</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Line Chart -->
+            <div class="col-md-6">
+              <div class="card shadow-sm rounded-3">
+                <div class="card-body">
+                  <h5 class="card-title text-center">Monthly Commission Trend</h5>
+                  <div class="chart-container" style="height: 300px;">
+                    <canvas class="w-100 h-100" id="lineChart"></canvas>
+                  </div>
+                  <p class="text-muted text-center mt-2">Commission earnings over time</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
     </t>
 
 </templates>
