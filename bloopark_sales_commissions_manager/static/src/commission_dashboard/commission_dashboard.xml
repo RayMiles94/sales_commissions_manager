@@ -14,22 +14,27 @@
           <div class="row mb-4 align-items-end g-3">
             <div class="col-md-4">
               <label class="form-label">Start Date</label>
-              <input type="date" class="form-control" name="startDate" />
+              <input type="date" t-on-change="(ev) => this.onChangeStartDate(ev.target.value)" class="form-control" name="startDate" />
             </div>
             <div class="col-md-4">
               <label class="form-label">End Date</label>
-              <input type="date" class="form-control" name="endDate" />
+              <input type="date" t-on-change="(ev) => this.onChangeEndDate(ev.target.value)" class="form-control" name="endDate" />
             </div>
             <div class="col-md-4">
               <label class="form-label">Commission Type</label>
-              <select class="form-select" name="commissionType">
-                <option value="">All Types</option>
+              <select t-on-change="(ev) => this.onChangecommissionType(ev.target.value)" class="form-select" name="commissionType">
+                <option value="All Types">All Types</option>
                 <option value="individual">Individual</option>
-                <option value="leader">Leader</option>
-                <option value="regional">Regional</option>
+                <option value="leader">Team Leader</option>
+                <option value="regional">Regional manager</option>
               </select>
             </div>
           </div>
+          <div class="row mb-4 align-items-end g-3">
+            <div class="col-md-4">
+              <button class="btn btn-primary" t-on-click="() => this.Addmore()">Update</button>
+            </div>
+          </div> 
 
           <!-- Charts -->
           <div class="row g-4">
@@ -39,7 +44,7 @@
                 <div class="card-body">
                   <h5 class="card-title text-center">Commission Distribution</h5>
                   <div class="chart-container" style="height: 300px;">
-                    <canvas class="w-100 h-100" id="donutChart"></canvas>
+                    <canvas class="w-100 h-100" id="donutChart" t-ref="canvas" />
                   </div>
                   <p class="text-muted text-center mt-2">By Salesperson or Team</p>
                 </div>
@@ -52,7 +57,7 @@
                 <div class="card-body">
                   <h5 class="card-title text-center">Monthly Commission Trend</h5>
                   <div class="chart-container" style="height: 300px;">
-                    <canvas class="w-100 h-100" id="lineChart"></canvas>
+                    <canvas class="w-100 h-100" id="lineChart" t-ref="canvas1" />
                   </div>
                   <p class="text-muted text-center mt-2">Commission earnings over time</p>
                 </div>

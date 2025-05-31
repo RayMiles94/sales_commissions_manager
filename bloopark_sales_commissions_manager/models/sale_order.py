@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 
-from odoo import models, fields
+from odoo import models
 
 
 class saleorder(models.Model):
@@ -40,7 +40,7 @@ class saleorder(models.Model):
         rate = 0
         if len(exist) == 0:
             category = commission_id.commission_category
-            create_body = {}
+            object = {}
             if category == 'individual':
                 if commission_id.commission_paying_type == 'fixed':
                     commission = order.amount_total * (commission_id.fix_qty / 100)
@@ -50,9 +50,9 @@ class saleorder(models.Model):
                         for line in order.order_line
                     )
                 rate = commission_id.fix_qty
-                create_body['commission_user_id'] =  salesperson.id
-                create_body['reason'] = 'individual'
-                create_body['sale_team'] = commission_id.sale_team.id if  commission_id.sale_team else False
+                object['commission_user_id'] =  salesperson.id
+                object['reason'] = 'individual'
+                object['sale_team'] = commission_id.sale_team.id if  commission_id.sale_team else False
             elif commission_id.commission_category == 'leader':
                 totals = [
                     sum(line.commission_amount for line in com_model.search([('commission_user_id', '=', child.id)]))
@@ -60,9 +60,9 @@ class saleorder(models.Model):
                 ]
                 commission = sum(totals) * (commission_id.fix_qty / 100)
                 rate = commission_id.fix_qty
-                create_body['commission_user_id'] = commission_id.sale_manager.id
-                create_body['reason'] = 'leader'
-                create_body['sale_team'] = commission_id.sale_team.id if  commission_id.sale_team else False
+                object['commission_user_id'] = commission_id.sale_manager.id
+                object['reason'] = 'leader'
+                object['sale_team'] = commission_id.sale_team.id if  commission_id.sale_team else False
             elif commission_id.commission_category == 'regional':
                 teams = crm_team.search([('regional_manager', '=', commission_id.regional_manager.id)])
                 totals = [
@@ -72,14 +72,14 @@ class saleorder(models.Model):
                 ]
                 commission = sum(totals) * (commission_id.fix_qty / 100)
                 rate = commission_id.fix_qty
-                create_body['commission_user_id'] = commission_id.regional_manager.id
-                create_body['reason'] = 'regional'
+                object['commission_user_id'] = commission_id.regional_manager.id
+                object['reason'] = 'regional'
             elif commission_id.commission_category == 'splitting':
                 pass
-            create_body['commission_id'] =  commission_id.id
-            create_body['sale_id'] =  order.id
-            create_body['commission_amount'] =  commission
-            create_body['commission_rate']= rate
-            create_body['move_id']= False
-            exist = com_model.create(create_body)
+            object['commission_id'] =  commission_id.id
+            object['sale_id'] =  order.id
+            object['commission_amount'] =  commission
+            object['commission_rate']= rate
+            object['move_id']= False
+            exist = com_model.create(object)
         return exist
