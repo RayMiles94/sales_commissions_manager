@@ -6,8 +6,6 @@ from odoo import models, fields
 class saleorder(models.Model):
     _inherit = 'sale.order'
 
-    commission_id = fields.Many2one(string="Commission", comodel_name='app.commission.type')
-
     def action_confirm(self):
         res = super().action_confirm()
         line_model = self.env['app.commission.line'].sudo()
@@ -27,6 +25,9 @@ class saleorder(models.Model):
                     self.create_commission_enitity(line_model, parent, order, salesperson)
                     parent = parent.parent
         return res
+
+    def splitting_compute(self):
+        pass
 
     def create_commission_enitity(self, com_model, commission_id, order, salesperson):
         crm_team = self.env['crm.team'].sudo()
@@ -73,6 +74,8 @@ class saleorder(models.Model):
                 rate = commission_id.fix_qty
                 create_body['commission_user_id'] = commission_id.regional_manager.id
                 create_body['reason'] = 'regional'
+            elif commission_id.commission_category == 'splitting':
+                pass
             create_body['commission_id'] =  commission_id.id
             create_body['sale_id'] =  order.id
             create_body['commission_amount'] =  commission
