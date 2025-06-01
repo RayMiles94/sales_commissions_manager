@@ -1,35 +1,33 @@
-# -*- coding: utf-8 -*-
 {
-    'name': "Sales commissions manager",
-    'summary': "Sales commissions manager",
-    'description': """
+    "name": "Sales commissions manager",
+    "summary": "Sales commissions manager",
+    "description": """
         Sales commissions manager
     """,
-    'author': "Raouf jabri",
-    'website': "https://www.bloopark.de/",
-    'category': 'Sales',
-    'version': '1.0',
-    'depends': ['sale_management'],
-    'data': [
+    "author": "Raouf jabri",
+    "website": "https://github.com/OCA/product-attribute",
+    "category": "Sales",
+    "version": "1.0",
+    "depends": ["sale_management"],
+    "data": [
         # security
-        'security/group.xml',
-        'security/ir.model.access.csv',
+        "security/group.xml",
+        "security/ir.model.access.csv",
         # views
-        'views/res_users.xml',
-        'views/crm_team.xml',
-        'views/app_commission.xml',
-        'views/commission_dashboard.xml',
+        "views/res_users.xml",
+        "views/crm_team.xml",
+        "views/app_commission.xml",
+        "views/commission_dashboard.xml",
         # menu
-        'views/menu.xml',
+        "views/menu.xml",
     ],
     "assets": {
         "web.assets_backend": [
-"bloopark_sales_commissions_manager/static/src/commission_dashboard/*.xml",
-"bloopark_sales_commissions_manager/static/src/commission_dashboard/*.css",
+            "bloopark_sales_commissions_manager/static/src/commission_dashboard/*.xml",
+            "bloopark_sales_commissions_manager/static/src/commission_dashboard/*.css",
             "bloopark_sales_commissions_manager/static/src/commission_dashboard/*.js",
         ],
     },
     "application": True,
-    "auto_install": False
+    "auto_install": False,
 }
-
