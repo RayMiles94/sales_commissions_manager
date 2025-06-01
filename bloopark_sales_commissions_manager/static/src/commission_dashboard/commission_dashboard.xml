@@ -23,7 +23,7 @@
             <div class="col-12 col-md-2">
               <label class="form-label">Role Type</label>
               <select t-on-change="(ev) => this.onChangeType(ev.target.value)" class="form-select" name="commissionType">
-                <option value="All Types">All Roles</option>
+                <option value="All">All Roles</option>
                 <option value="Teams">Teams</option>
                 <option value="Team Leader">Team Leader</option>
                 <option value="Regions">Regions</option>
@@ -32,7 +32,7 @@
             <div class="col-12 col-md-2">
               <label class="form-label"><t t-esc="state.filter.role_type" /></label>
               <select t-on-change="(ev) => this.onChangeDataType(ev.target.value)" class="form-select" name="commissionType">
-                <option value="All Types">All</option>
+                <option value="All">All</option>
                   <t t-key="d.id" t-foreach="state.datalist" t-as="d">
                   <option  t-attf-value="{{ d.id }}"><span t-esc="d.name" /></option>
                 </t>
@@ -43,7 +43,6 @@
               t-on-click="() => this.UpdateDashboard()">Filter</button>
             </div>
           </div>
-
           <!-- Summary Titles -->
           <div class="row text-center mb-4">
             <div class="col-12 col-md-4 mb-3 mb-md-0">
@@ -62,7 +61,6 @@
               <h2><span t-esc="state.commission_revenue" />&#8364;</h2>
             </div>
           </div>
-
           <!-- Charts -->
           <div class="row g-4">
             <!-- Donut Chart -->

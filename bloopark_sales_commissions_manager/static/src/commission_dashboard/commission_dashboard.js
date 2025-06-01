@@ -26,12 +26,16 @@ export class SalesCommissionDashboard extends Component {
         this.canvasRef = useRef("canvas");
         this.canvasRef1 = useRef("canvas1");
         this.dialogService = useService("dialog");
+        this.chart_data = {
+            "user_names": [],
+            "amounts": []
+        }
         this.state = useState({
             filter: {
                 start: false,
                 end: false,
-                role_type: 'Data Type',
-                data_type: false,
+                role_type: 'All',
+                data_type: "All",
             },
             datalist: [],
             teams: [],
@@ -39,13 +43,13 @@ export class SalesCommissionDashboard extends Component {
             regions: [],
             sales_count: 0,
             commission_count: 0,
-            commission_revenue: 0
+            commission_revenue: 0,
+
         });
         onWillStart(async () => {
             await loadBundle("web.chartjs_lib");
             try {
                 let data = await this.orm.call('app.commission.dashboard', 'load_data', [[]]);
-                console.log(data);
                 if (data.total_sales_count) {
                     this.state.sales_count = data.total_sales_count;
                 }
@@ -64,7 +68,9 @@ export class SalesCommissionDashboard extends Component {
                 if (data.regions) {
                     this.state.regions = data.regions;
                 }
-                console.log(this.state)
+                if (data.chart) {
+                    this.chart_data = data.chart
+                }
             }
             catch (error) {
                 console.log(error);
@@ -72,7 +78,7 @@ export class SalesCommissionDashboard extends Component {
         });
 
         useEffect(() => {
-            this.renderChart();
+            this.renderChart(false);
             return () => {
                 if (this.chart) {
                     this.chart.destroy();
@@ -84,14 +90,28 @@ export class SalesCommissionDashboard extends Component {
         });
     }
 
-    renderChart() {
+    renderChart(data) {
+        if (this.chart) {
+            this.chart.destroy();
+        }
+        if (this.chart1) {
+            this.chart1.destroy();
+        }
+
+        let chart_data = false;
+        if(data) {
+            chart_data = data;
+        }
+        else {
+          chart_data = this.chart_data;   
+        }
         let config = {
             type: 'bar',
             data: {
-                labels: ['Red', 'Blue', 'Yellow', 'Green', 'Purple', 'Orange'],
+                labels: chart_data.user_names,
                 datasets: [{
                     label: '# of Votes',
-                    data: [12, 19, 3, 5, 2, 3],
+                    data: chart_data.amounts,
                     borderWidth: 1
                 }]
             },
@@ -106,10 +126,10 @@ export class SalesCommissionDashboard extends Component {
         let config2 = {
             type: 'line',
             data: {
-                labels: ['January', 'February', 'March', 'April', 'May', 'June'],
+                labels: chart_data.user_names,
                 datasets: [{
                     label: 'Sales Commission',
-                    data: [120, 190, 300, 250, 400, 320],
+                    data: chart_data.amounts,
                     borderColor: 'rgba(75, 192, 192, 1)',
                     backgroundColor: 'rgba(75, 192, 192, 0.2)',
                     tension: 0.4, // Smooth curves
@@ -161,7 +181,8 @@ export class SalesCommissionDashboard extends Component {
 
 
     onChangeType(value) {
-        this.state.role_type = value;
+        this.state.filter.role_type = value;
+        this.state.filter.data_type = "All";
         let { teams, team_leaders, regions } = this.state;
         switch (value) {
             case "Teams":
@@ -179,7 +200,7 @@ export class SalesCommissionDashboard extends Component {
     }
 
 
-    UpdateDashboard() {
+    async UpdateDashboard() {
         let { start, end } = this.state.filter;
         const startDate = new Date(start);
         const endDate = new Date(end);
@@ -189,6 +210,28 @@ export class SalesCommissionDashboard extends Component {
                 title: _t("Invalid Date Range"),
                 message: _t("Start date cannot be after end date."),
             });
+        }
+        try {
+            let response = await this.orm.call('app.commission.dashboard',
+                'filter_data', [
+                null, this.state.filter
+            ]);
+            if (response.total_sales_count) {
+                this.state.sales_count = response.total_sales_count;
+            }
+            if (response.total_commissions) {
+                this.state.commission_count = response.total_commissions;
+            }
+            if (response.revenue) {
+                this.state.commission_revenue = response.revenue;
+            }
+            if (response.chart_data) {
+                this.chart_data = response.chart_data;
+                this.renderChart(response.chart_data);
+            }
+
+        } catch (error) {
+
         }
     }
 
