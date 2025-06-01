@@ -19,7 +19,7 @@ class dashboard(models.AbstractModel):
         seen = set()
         json_team_leader = []
         for t in crm_tam.search([]):
-            item = {"id": t.id, "name": t.user_id.name}
+            item = {"id": t.user_id.id, "name": t.user_id.name}
             key = (item["id"], item["name"])
             if key not in seen:
                 seen.add(key)
@@ -68,45 +68,115 @@ class dashboard(models.AbstractModel):
         if 'data_type' not in data:
             return {"error": "Missing attribute: start"}
 
-        sales_domain = []
-        total_commission_domain = []
-        if  data["role_type"] == "Teams":
+        if data["role_type"] == "Teams":
+            return self.filter_data_teams(data)
+        elif data["role_type"] == "Team Leader":
+            return self.filter_team_lead(data)
+        elif data["role_type"] == "Regions":
+            total_commission_domain = []
             if data["data_type"] == "All":
-                sales_domain = []
-                total_commission_domain = []
+                regional = [u.id for u in self.env['res.users'].sudo().search([
+                    ('is_sales_regional_manager', '=', True)
+                ])]
+                total_commission_domain.append(('commission_user_id', 'in', regional))
             else:
-                sales_domain.append(('team_id', '=', int(data["data_type"])))
-                total_commission_domain.append(('sale_team', '=', int(data["data_type"])))
+                total_commission_domain.append(('commission_user_id', '=', int(data["data_type"])))
             if data['start'] and data['end']:
                 start_date = datetime.strptime(data['start'], "%Y-%m-%d").date()
-                end_date = datetime.strptime( data['end'], "%Y-%m-%d").date()
-                sales_domain.append(('date_order', '>=', start_date))
-                sales_domain.append(('date_order', '<=', end_date))
+                end_date = datetime.strptime(data['end'], "%Y-%m-%d").date()
                 total_commission_domain.append(('create_date', '>=', start_date))
                 total_commission_domain.append(('create_date', '<=', end_date))
+            results = self.env['app.commission.line'].read_group(
+                domain=[t for t in total_commission_domain],
+                fields=['commission_user_id', 'commission_amount:sum'],
+                groupby=['commission_user_id']
+            )
+            user_names = []
+            amounts = []
+            for r in results:
+                user_name = r['commission_user_id'][1] if r['commission_user_id'] else "Unknown"
+                amount = round(r['commission_amount'] or 0.0, 2)
+                user_names.append(user_name)
+                amounts.append(amount)
+            total_commissions = (self.env['app.commission.line']
+                                 .sudo().search(total_commission_domain))
+            revenue = sum(com.commission_amount for com in total_commissions)
+            return {
+                "total_sales_count": len(total_commissions),
+                "total_commissions": len(total_commissions),
+                "revenue": self.get_euro_display(revenue),
+                "chart_data": {
+                    "user_names": user_names,
+                    "amounts": amounts
+                }
+            }
+        return None
 
-        elif data["role_type"] == "Team Leader":
-            pass
-        elif data["role_type"] == "Regions":
-            pass
-
-
+    def filter_team_lead(self, data):
+        total_commission_domain = []
+        if data["data_type"] == "All":
+            leaders = [u.user_id.id for u in self.env['crm.team'].sudo().search([])]
+            total_commission_domain.append(('commission_user_id', 'in', leaders))
+        else:
+            total_commission_domain.append(('commission_user_id', '=', int(data["data_type"])))
+        if data['start'] and data['end']:
+            start_date = datetime.strptime(data['start'], "%Y-%m-%d").date()
+            end_date = datetime.strptime(data['end'], "%Y-%m-%d").date()
+            total_commission_domain.append(('create_date', '>=', start_date))
+            total_commission_domain.append(('create_date', '<=', end_date))
         results = self.env['app.commission.line'].read_group(
             domain=[t for t in total_commission_domain],
             fields=['commission_user_id', 'commission_amount:sum'],
             groupby=['commission_user_id']
         )
-
         user_names = []
         amounts = []
-
         for r in results:
             user_name = r['commission_user_id'][1] if r['commission_user_id'] else "Unknown"
             amount = round(r['commission_amount'] or 0.0, 2)
             user_names.append(user_name)
             amounts.append(amount)
+        total_commissions = (self.env['app.commission.line']
+                             .sudo().search(total_commission_domain))
+        revenue = sum(com.commission_amount for com in total_commissions)
+        return {
+            "total_sales_count": len(total_commissions),
+            "total_commissions": len(total_commissions),
+            "revenue": self.get_euro_display(revenue),
+            "chart_data": {
+                "user_names": user_names,
+                "amounts": amounts
+            }
+        }
 
-
+    def filter_data_teams(self, data):
+        sales_domain = []
+        total_commission_domain = []
+        if data["data_type"] == "All":
+            sales_domain = []
+            total_commission_domain = []
+        else:
+            sales_domain.append(('team_id', '=', int(data["data_type"])))
+            total_commission_domain.append(('sale_team', '=', int(data["data_type"])))
+        if data['start'] and data['end']:
+            start_date = datetime.strptime(data['start'], "%Y-%m-%d").date()
+            end_date = datetime.strptime(data['end'], "%Y-%m-%d").date()
+            sales_domain.append(('date_order', '>=', start_date))
+            sales_domain.append(('date_order', '<=', end_date))
+            total_commission_domain.append(('create_date', '>=', start_date))
+            total_commission_domain.append(('create_date', '<=', end_date))
+        results = self.env['app.commission.line'].read_group(
+            domain=[t for t in total_commission_domain],
+            fields=['commission_user_id', 'commission_amount:sum'],
+            groupby=['commission_user_id']
+        )
+        user_names = []
+        amounts = []
+        for r in results:
+            user_name = r['commission_user_id'][1] if r['commission_user_id'] else "Unknown"
+            amount = round(r['commission_amount'] or 0.0, 2)
+            user_names.append(user_name)
+            amounts.append(amount)
         total_sales = self.env['sale.order'].sudo().search_count(sales_domain)
         total_commissions = self.env['app.commission.line'].sudo().search(total_commission_domain)
         revenue = sum(com.commission_amount for com in total_commissions)
@@ -114,10 +184,9 @@ class dashboard(models.AbstractModel):
             "total_sales_count": total_sales,
             "total_commissions": len(total_commissions),
             "revenue": self.get_euro_display(revenue),
-            "chart_data" : {
+            "chart_data": {
                 "user_names": user_names,
                 "amounts": amounts
             }
         }
-
 

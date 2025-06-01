@@ -219,12 +219,15 @@ export class SalesCommissionDashboard extends Component {
             if (response.total_sales_count) {
                 this.state.sales_count = response.total_sales_count;
             }
+            else {  this.state.sales_count = 0; }
             if (response.total_commissions) {
                 this.state.commission_count = response.total_commissions;
             }
+            else {  this.state.commission_count = 0; }
             if (response.revenue) {
                 this.state.commission_revenue = response.revenue;
             }
+             else {  this.state.commission_revenue = 0; }
             if (response.chart_data) {
                 this.chart_data = response.chart_data;
                 this.renderChart(response.chart_data);
