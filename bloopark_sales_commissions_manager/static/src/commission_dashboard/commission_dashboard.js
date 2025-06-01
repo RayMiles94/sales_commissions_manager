@@ -26,11 +26,19 @@ export class SalesCommissionDashboard extends Component {
         this.state = useState({
             start: false,
             end: false,
-            commission_type: false
+            commission_type: false,
+            teams: [],
+            regions: [],
+            sales_count: 0,
+            commission_count: 0,
+            commission_revenue: 0
         });
-
         onWillStart(async () => {
             await loadBundle("web.chartjs_lib");
+
+            let data = await this.orm.call('app.commission.dashboard',
+                'load_data', [[]]);
+            console.log(data);
         });
 
         useEffect(() => {
@@ -65,8 +73,39 @@ export class SalesCommissionDashboard extends Component {
                 }
             }
         }
+        let config2 = {
+            type: 'line',
+            data: {
+                labels: ['January', 'February', 'March', 'April', 'May', 'June'],
+                datasets: [{
+                    label: 'Sales Commission',
+                    data: [120, 190, 300, 250, 400, 320],
+                    borderColor: 'rgba(75, 192, 192, 1)',
+                    backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                    tension: 0.4, // Smooth curves
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'top'
+                    },
+                    title: {
+                        display: true,
+                        text: 'Monthly Commission Trend'
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        }
         this.chart = new Chart(this.canvasRef.el, config);
-        this.chart1 = new Chart(this.canvasRef1.el, config);
+        this.chart1 = new Chart(this.canvasRef1.el, config2);
     }
 
     getSixRandomInts() {
@@ -79,15 +118,15 @@ export class SalesCommissionDashboard extends Component {
     }
 
     onChangeStartDate(value) {
-        this.state.start =  value;
+        this.state.start = value;
     }
 
     onChangeEndDate(value) {
-        this.state.end =  value;
+        this.state.end = value;
     }
 
     onChangecommissionType(value) {
-        this.state.commission_type =  value;
+        this.state.commission_type = value;
     }
 
     Addmore() {
