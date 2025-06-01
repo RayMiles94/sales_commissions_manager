@@ -130,6 +130,7 @@
                 <field name="state"/>
                 <field name="sale_id"/>
                 <field name="move_id"/>
+                <field name="create_date"/>
             </list>
         </field>
     </record>

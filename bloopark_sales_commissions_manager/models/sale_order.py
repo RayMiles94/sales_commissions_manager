@@ -9,22 +9,35 @@ class saleorder(models.Model):
     def action_confirm(self):
         res = super().action_confirm()
         line_model = self.env['app.commission.line'].sudo()
+        app_com = self.env['app.commission'].sudo()
         for order in self:
             salesperson = order.user_id
             if not salesperson:
                 continue
-            commission_id = self.env['app.commission'].sudo().search([
+            commission_id = app_com.search([
                 ('saleperson', '=', salesperson.id),
                 ('commission_category', '=', 'individual'),
                 ('state', '=', 'active'),
             ])
-            if len(commission_id) > 0:
-                self.create_commission_enitity(line_model, commission_id, order, salesperson)
-                parent = commission_id.parent
-                while parent:
-                    self.create_commission_enitity(line_model, parent, order, salesperson)
-                    parent = parent.parent
+            self.commission_factory(commission_id, line_model, order, salesperson)
+            team_id = order.team_id
+            if not team_id:
+                continue
+            commission_id = app_com.search([
+                ('sale_team', '=', team_id.id),
+                ('commission_category', '=', 'splitting'),
+                ('state', '=', 'active'),
+            ])
+            self.commission_factory(commission_id, line_model, order, salesperson)
         return res
+
+    def commission_factory(self, commission_id, line_model, order, salesperson):
+        if len(commission_id) > 0:
+            self.create_commission_enitity(line_model, commission_id, order, salesperson)
+            parent = commission_id.parent
+            while parent:
+                self.create_commission_enitity(line_model, parent, order, salesperson)
+                parent = parent.parent
 
     def splitting_compute(self):
         pass
@@ -75,11 +88,19 @@ class saleorder(models.Model):
                 object['commission_user_id'] = commission_id.regional_manager.id
                 object['reason'] = 'regional'
             elif commission_id.commission_category == 'splitting':
-                pass
+                team = commission_id.sale_team
+                for child in team.member_ids:
+                    object['commission_id'] = commission_id.id
+                    object['commission_user_id'] = child.id
+                    object['sale_id'] = order.id
+                    object['commission_amount'] = order.amount_total * (commission_id.fix_qty / 100)
+                    object['commission_rate'] = commission_id.fix_qty
+                    object['reason'] = 'splitting'
+                    exist = com_model.create(object)
+                return exist
             object['commission_id'] =  commission_id.id
             object['sale_id'] =  order.id
             object['commission_amount'] =  commission
             object['commission_rate']= rate
-            object['move_id']= False
             exist = com_model.create(object)
         return exist

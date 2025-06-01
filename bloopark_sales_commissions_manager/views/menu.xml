@@ -34,5 +34,11 @@
               parent="sales_commissions_manager_menu1"
               sequence="2"  />
 
+    <menuitem id="sales_commissions_teams"
+              name="Sales Teams"
+              parent="sales_commissions_manager_menu1"
+              action="sales_team.crm_team_action_config"
+              sequence="3"/>
+
 
 </odoo>
