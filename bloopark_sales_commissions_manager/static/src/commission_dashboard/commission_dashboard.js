@@ -4,6 +4,8 @@ import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { Component, onWillStart, useEffect, useRef, useState } from "@odoo/owl";
 import { loadBundle } from "@web/core/assets";
+import { _t } from "@web/core/l10n/translation";
+import { WarningDialog } from "@web/core/errors/error_dialogs";
 
 export class SalesCommissionDashboard extends Component {
 
@@ -23,11 +25,17 @@ export class SalesCommissionDashboard extends Component {
         this.chart1 = null;
         this.canvasRef = useRef("canvas");
         this.canvasRef1 = useRef("canvas1");
+        this.dialogService = useService("dialog");
         this.state = useState({
-            start: false,
-            end: false,
-            commission_type: false,
+            filter: {
+                start: false,
+                end: false,
+                role_type: 'Data Type',
+                data_type: false,
+            },
+            datalist: [],
             teams: [],
+            team_leaders: [],
             regions: [],
             sales_count: 0,
             commission_count: 0,
@@ -35,10 +43,32 @@ export class SalesCommissionDashboard extends Component {
         });
         onWillStart(async () => {
             await loadBundle("web.chartjs_lib");
-
-            let data = await this.orm.call('app.commission.dashboard',
-                'load_data', [[]]);
-            console.log(data);
+            try {
+                let data = await this.orm.call('app.commission.dashboard', 'load_data', [[]]);
+                console.log(data);
+                if (data.total_sales_count) {
+                    this.state.sales_count = data.total_sales_count;
+                }
+                if (data.total_commissions) {
+                    this.state.commission_count = data.total_commissions;
+                }
+                if (data.revenue) {
+                    this.state.commission_revenue = data.revenue;
+                }
+                if (data.teams) {
+                    this.state.teams = data.teams;
+                }
+                if (data.team_leaders) {
+                    this.state.team_leaders = data.team_leaders;
+                }
+                if (data.regions) {
+                    this.state.regions = data.regions;
+                }
+                console.log(this.state)
+            }
+            catch (error) {
+                console.log(error);
+            }
         });
 
         useEffect(() => {
@@ -118,71 +148,48 @@ export class SalesCommissionDashboard extends Component {
     }
 
     onChangeStartDate(value) {
-        this.state.start = value;
+        this.state.filter.start = value;
     }
 
     onChangeEndDate(value) {
-        this.state.end = value;
+        this.state.filter.end = value;
     }
 
-    onChangecommissionType(value) {
-        this.state.commission_type = value;
+    onChangeDataType(value) {
+        this.state.filter.data_type = value;
     }
 
-    Addmore() {
-        let config = {
-            type: 'bar',
-            data: {
-                labels: ['Red', 'Blue', 'Yellow', 'Green', 'Purple', 'Orange'],
-                datasets: [{
-                    label: '# of Votes',
-                    data: this.getSixRandomInts(),
-                    borderWidth: 1
-                }]
-            },
-            options: {
-                scales: {
-                    y: {
-                        beginAtZero: true
-                    }
-                }
-            }
+
+    onChangeType(value) {
+        this.state.role_type = value;
+        let { teams, team_leaders, regions } = this.state;
+        switch (value) {
+            case "Teams":
+                this.state.datalist = teams;
+                break;
+            case "Team Leader":
+                this.state.datalist = team_leaders;
+                break;
+            case "Regions":
+                this.state.datalist = regions;
+                break;
+            default:
+                this.state.datalist = [];
         }
-        const DATA_COUNT = 5;
-        const NUMBER_CFG = { count: DATA_COUNT, min: 0, max: 100 };
-        let config2 = {
-            type: 'doughnut',
-            data: {
-                labels: ['Red', 'Orange', 'Yellow', 'Green', 'Blue'],
-                datasets: [
-                    {
-                        label: 'Dataset 1',
-                        data: Utils.numbers(NUMBER_CFG),
-                        backgroundColor: Object.values(Utils.CHART_COLORS),
-                    }
-                ]
-            },
-            options: {
-                responsive: true,
-                plugins: {
-                    legend: {
-                        position: 'top',
-                    },
-                    title: {
-                        display: true,
-                        text: 'Chart.js Doughnut Chart'
-                    }
-                }
-            },
-        };
-        if (this.chart) {
-            this.chart.destroy();
+    }
+
+
+    UpdateDashboard() {
+        let { start, end } = this.state.filter;
+        const startDate = new Date(start);
+        const endDate = new Date(end);
+
+        if (startDate > endDate) {
+            return this.dialogService.add(WarningDialog, {
+                title: _t("Invalid Date Range"),
+                message: _t("Start date cannot be after end date."),
+            });
         }
-        if (this.chart1) {
-            this.chart1.destroy();
-        }
-        this.chart = new Chart(this.canvasRef.el, config);
-        this.chart1 = new Chart(this.canvasRef1.el, config2);
     }
 
 }

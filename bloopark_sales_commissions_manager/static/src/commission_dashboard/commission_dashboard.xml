@@ -22,22 +22,25 @@
             </div>
             <div class="col-12 col-md-2">
               <label class="form-label">Role Type</label>
-              <select t-on-change="(ev) => this.onChangecommissionType(ev.target.value)" class="form-select" name="commissionType">
-                <option value="All Types">All Types</option>
-                <option value="leader">Team Leader</option>
-                <option value="regional">Regional Manager</option>
+              <select t-on-change="(ev) => this.onChangeType(ev.target.value)" class="form-select" name="commissionType">
+                <option value="All Types">All Roles</option>
+                <option value="Teams">Teams</option>
+                <option value="Team Leader">Team Leader</option>
+                <option value="Regions">Regions</option>
               </select>
             </div>
             <div class="col-12 col-md-2">
-              <label class="form-label">Team Type</label>
-              <select t-on-change="(ev) => this.onChangecommissionType(ev.target.value)" class="form-select" name="commissionType">
-                <option value="All Types">All Types</option>
-                <option value="leader">Teams</option>
-                <option value="regional">Regional Manager</option>
+              <label class="form-label"><t t-esc="state.filter.role_type" /></label>
+              <select t-on-change="(ev) => this.onChangeDataType(ev.target.value)" class="form-select" name="commissionType">
+                <option value="All Types">All</option>
+                  <t t-key="d.id" t-foreach="state.datalist" t-as="d">
+                  <option  t-attf-value="{{ d.id }}"><span t-esc="d.name" /></option>
+                </t>
               </select>
             </div>
             <div class="col-12 col-md-4">
-              <button class="btn btn-primary w-100" t-on-click="() => this.Addmore()">Update</button>
+              <button class="btn btn-primary w-100" 
+              t-on-click="() => this.UpdateDashboard()">Filter</button>
             </div>
           </div>
 
