@@ -1,20 +1,20 @@
-# migrate field fix_qty  to fix_rate
-
-
 def migrate(cr, version):
     if not version:
         return
-    cr.execute(
-        """
+
+    cr.execute("""
         ALTER TABLE app_commission
         ADD COLUMN IF NOT EXISTS fix_rate FLOAT;
-    """
-    )
+    """)
 
-    cr.execute(
-        """
+
+    cr.execute("""
         UPDATE app_commission
-        SET fix_rate = fix_qty
-        WHERE fix_qty IS NOT NULL;
-    """
-    )
+        SET fix_rate = old_fix_qty
+        WHERE old_fix_qty IS NOT NULL;
+    """)
+
+    cr.execute("""
+        ALTER TABLE app_commission
+        DROP COLUMN IF EXISTS old_fix_qty;
+    """)
