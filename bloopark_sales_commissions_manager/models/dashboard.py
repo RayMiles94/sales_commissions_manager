@@ -16,7 +16,6 @@ class dashboard(models.AbstractModel):
     def load_data(self):
         crm_tam = self.env["crm.team"].sudo()
         user_model = self.env["res.users"].sudo()
-
         json_teams = [{"id": t.id, "name": t.name} for t in crm_tam.search([])]
         seen = set()
         json_team_leader = []
@@ -49,7 +48,7 @@ class dashboard(models.AbstractModel):
             )
             amount = round(
                 r["commission_amount"] or 0.0, 2
-            )  # Round to 2 decimal places
+            )
             user_names.append(user_name)
             amounts.append(amount)
         return {
