@@ -83,7 +83,7 @@ Migration (v1.1 → v1.2)
 ------------------------
 
 - The field ``fix_qty`` was renamed to ``fix_rate``.
-- Use the provided migration script in ``migrations/1.2/pre-migration.py`` to transform legacy data.
+- Use the provided migration script in ``migrations/1.2/post-migration.py`` to transform legacy data.
 
 Testing
 -------
