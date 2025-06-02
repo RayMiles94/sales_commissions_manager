@@ -166,7 +166,7 @@
         <field name="name">app.commission.line</field>
         <field name="model">app.commission.line</field>
         <field name="arch" type="xml">
-            <list  default_order="create_date desc">
+            <list default_order="create_date desc">
                 <field name="commission_user_id" />
                 <field name="commission_rate" />
                 <field name="commission_amount" />

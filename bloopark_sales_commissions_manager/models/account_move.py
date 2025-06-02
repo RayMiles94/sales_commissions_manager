@@ -4,7 +4,6 @@ from odoo import models
 class accountmove(models.Model):
     _inherit = "account.move"
 
-
     def action_post(self):
         """
         This is a multi-line comment or docstring.
