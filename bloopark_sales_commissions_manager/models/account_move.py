@@ -10,7 +10,7 @@ class accountmove(models.Model):
             sale_orders = sale_orders.filtered(lambda so: so.state != "cancel")
             if sale_orders:
                 for order in sale_orders:
-                    x_commission = self.env["app.commission.line"].sudo()
-                    for x in x_commission.search([("sale_id", "=", order.id)]):
+                    commission_model = self.env["app.commission.line"].sudo()
+                    for x in commission_model.search([("sale_id", "=", order.id)]):
                         x.write({"state": "invoiced", "move_id": move.id})
         super().action_post()

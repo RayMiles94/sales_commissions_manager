@@ -41,12 +41,6 @@
             class="oe_highlight"
             invisible="state != 'done'"
           />
-                    <button
-            type="object"
-            name="create_invoice"
-            string="Create Invoice"
-            class="oe_highlight"
-          />
                     <field
             name="state"
             widget="statusbar"

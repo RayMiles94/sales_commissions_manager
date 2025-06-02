@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-06-01 22:25+0000\n"
-"PO-Revision-Date: 2025-06-01 22:25+0000\n"
+"POT-Creation-Date: 2025-06-02 07:48+0000\n"
+"PO-Revision-Date: 2025-06-02 07:48+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -145,18 +145,12 @@ msgstr ""
 #. module: bloopark_sales_commissions_manager
 #: model:ir.module.category,name:bloopark_sales_commissions_manager.group_sales_commissions_manager
 #: model:ir.ui.menu,name:bloopark_sales_commissions_manager.sales_commissions_manager_menu1
-#: model:ir.ui.menu,name:bloopark_sales_commissions_manager.sales_commissions_manager_menu2
 msgid "Commissions"
 msgstr ""
 
 #. module: bloopark_sales_commissions_manager
 #: model_terms:ir.ui.view,arch_db:bloopark_sales_commissions_manager.app_commission_form
 msgid "Confirm"
-msgstr ""
-
-#. module: bloopark_sales_commissions_manager
-#: model_terms:ir.ui.view,arch_db:bloopark_sales_commissions_manager.app_commission_form
-msgid "Create Invoice"
 msgstr ""
 
 #. module: bloopark_sales_commissions_manager
@@ -487,6 +481,11 @@ msgstr ""
 #. module: bloopark_sales_commissions_manager
 #: model_terms:ir.ui.view,arch_db:bloopark_sales_commissions_manager.view_users_form22
 msgid "Sales regional manager"
+msgstr ""
+
+#. module: bloopark_sales_commissions_manager
+#: model:ir.ui.menu,name:bloopark_sales_commissions_manager.sales_commissions_manager_menu2
+msgid "Settings"
 msgstr ""
 
 #. module: bloopark_sales_commissions_manager

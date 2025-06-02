@@ -53,9 +53,6 @@ class app_commission(models.Model):
     def action_reset(self):
         self.write({"state": "draft"})
 
-    def create_invoice(self):
-        pass
-
 
 class CommissionLine(models.Model):
     _name = "app.commission.line"

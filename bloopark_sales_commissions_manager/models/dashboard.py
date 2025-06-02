@@ -92,11 +92,7 @@ class dashboard(models.AbstractModel):
                 end_date = datetime.strptime(data["end"], "%Y-%m-%d").date()
                 total_commission_domain.append(("create_date", ">=", start_date))
                 total_commission_domain.append(("create_date", "<=", end_date))
-            results = self.env["app.commission.line"].read_group(
-                domain=[t for t in total_commission_domain],
-                fields=["commission_user_id", "commission_amount:sum"],
-                groupby=["commission_user_id"],
-            )
+            results = self.commission_read_group(total_commission_domain)
             user_names = []
             amounts = []
             for r in results:
@@ -132,11 +128,7 @@ class dashboard(models.AbstractModel):
             end_date = datetime.strptime(data["end"], "%Y-%m-%d").date()
             total_commission_domain.append(("create_date", ">=", start_date))
             total_commission_domain.append(("create_date", "<=", end_date))
-        results = self.env["app.commission.line"].read_group(
-            domain=[t for t in total_commission_domain],
-            fields=["commission_user_id", "commission_amount:sum"],
-            groupby=["commission_user_id"],
-        )
+        results = self.commission_read_group(total_commission_domain)
         user_names = []
         amounts = []
         for r in results:
@@ -173,11 +165,7 @@ class dashboard(models.AbstractModel):
             sales_domain.append(("date_order", "<=", end_date))
             total_commission_domain.append(("create_date", ">=", start_date))
             total_commission_domain.append(("create_date", "<=", end_date))
-        results = self.env["app.commission.line"].read_group(
-            domain=[t for t in total_commission_domain],
-            fields=["commission_user_id", "commission_amount:sum"],
-            groupby=["commission_user_id"],
-        )
+        results = self.commission_read_group(total_commission_domain)
         user_names = []
         amounts = []
         for r in results:
@@ -198,3 +186,11 @@ class dashboard(models.AbstractModel):
             "revenue": self.get_euro_display(revenue),
             "chart_data": {"user_names": user_names, "amounts": amounts},
         }
+
+    def commission_read_group(self, total_commission_domain):
+        results = self.env["app.commission.line"].read_group(
+            domain=[t for t in total_commission_domain],
+            fields=["commission_user_id", "commission_amount:sum"],
+            groupby=["commission_user_id"],
+        )
+        return results

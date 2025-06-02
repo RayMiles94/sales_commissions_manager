@@ -32,7 +32,7 @@
 
     <menuitem
     id="sales_commissions_manager_menu2"
-    name="Commissions"
+    name="Settings"
     action="app_commission_action"
     parent="sales_commissions_manager_menu1"
     sequence="1"
