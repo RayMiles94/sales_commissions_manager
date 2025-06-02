@@ -45,12 +45,21 @@ class app_commission(models.Model):
     )
 
     def action_confirm(self):
+        """
+           Activates the commission by changing its state to 'active'.
+           """
         self.write({"state": "active"})
 
     def action_done(self):
+        """
+           Marks the commission as completed by setting the state to 'done'.
+           """
         self.write({"state": "done"})
 
     def action_reset(self):
+        """
+           Resets the commission state back to 'draft' for re-editing or reuse.
+           """
         self.write({"state": "draft"})
 
 

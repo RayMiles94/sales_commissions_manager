@@ -5,6 +5,13 @@ class saleorder(models.Model):
     _inherit = "sale.order"
 
     def action_confirm(self):
+        """
+               Override the default sale order confirmation to create commission lines.
+               For each confirmed order:
+               - Find active individual commissions linked to the salesperson.
+               - Find active splitting commissions linked to the sales team.
+               - Generate commission lines using commission_factory for both cases.
+        """
         res = super().action_confirm()
         line_model = self.env["app.commission.line"].sudo()
         app_com = self.env["app.commission"].sudo()
@@ -34,6 +41,12 @@ class saleorder(models.Model):
         return res
 
     def _migrate_to_compute_commissions(self):
+        """
+        Legacy method to compute commissions on all confirmed sales orders.
+        Searches all sale orders in 'sale' state and generates commission lines
+        for both individual and splitting commission categories as in action_confirm.
+        """
+
         line_model = self.env["app.commission.line"].sudo()
         app_com = self.env["app.commission"].sudo()
         self = self.sudo()
@@ -62,6 +75,11 @@ class saleorder(models.Model):
             self.commission_factory(commission_id, line_model, order, salesperson)
 
     def commission_factory(self, commission_id, line_model, order, salesperson):
+        """
+        Helper method to create commission lines for a given commission record.
+        Handles parent commission chains recursively if active.
+        """
+
         if len(commission_id) > 0:
             self.create_commission_enitity(
                 line_model, commission_id, order, salesperson
@@ -73,6 +91,11 @@ class saleorder(models.Model):
 
 
     def create_commission_enitity(self, com_model, commission_id, order, salesperson):
+        """
+        Creates a commission line entity if it does not already exist.
+        Determines commission amount and rate based on commission category.
+        """
+
         crm_team = self.env["crm.team"].sudo()
         if len(commission_id) > 1:
             return
@@ -104,6 +127,11 @@ class saleorder(models.Model):
         return exist
 
     def splitting_factory(self, com_model, commission_id, exist, object, order):
+        """
+        Creates commission lines for all members of the sales team for splitting commissions.
+        Each member gets a commission based on the fixed percentage defined.
+        """
+
         team = commission_id.sale_team
         for child in team.member_ids:
             object["commission_id"] = commission_id.id
@@ -118,6 +146,11 @@ class saleorder(models.Model):
         return exist
 
     def regional_factory(self, com_model, commission, commission_id, crm_team, object, rate):
+        """
+        Computes the regional manager's commission based on total commissions
+        of all teams managed by that regional manager, multiplied by the fixed rate.
+        """
+
         teams = crm_team.search(
             [("regional_manager", "=", commission_id.regional_manager.id)]
         )
@@ -135,6 +168,11 @@ class saleorder(models.Model):
         return commission, rate
 
     def leader_factory(self, com_model, commission, commission_id, object, rate):
+        """
+        Calculates team leader's commission as the sum of commissions
+        of all team members multiplied by the fixed commission rate.
+        """
+
         totals = [
             sum(
                 line.commission_amount
@@ -154,6 +192,11 @@ class saleorder(models.Model):
         return commission, rate
 
     def individual_factory(self, commission, commission_id, object, order, rate, salesperson):
+        """
+        Calculates individual commission based on either a fixed percentage
+        of total order amount or a quantity-based rate per product in the order.
+        """
+
         if commission_id.commission_paying_type == "fixed":
             commission = order.amount_total * (commission_id.fix_qty / 100)
         else:
