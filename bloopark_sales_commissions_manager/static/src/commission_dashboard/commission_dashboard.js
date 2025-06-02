@@ -226,6 +226,12 @@ export class SalesCommissionDashboard extends Component {
         "filter_data",
         [null, this.state.filter]
       );
+      if (response.error) {
+        return this.dialogService.add(WarningDialog, {
+            title: _t("Error"),
+            message: _t("problem in backend"),
+        });
+      }
       if (response.total_sales_count) {
         this.state.sales_count = response.total_sales_count;
       } else {
