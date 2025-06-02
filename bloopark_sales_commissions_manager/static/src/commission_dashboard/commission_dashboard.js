@@ -91,27 +91,14 @@ export class SalesCommissionDashboard extends Component {
     });
   }
 
-  renderChart(data) {
-    if (this.chart) {
-      this.chart.destroy();
-    }
-    if (this.chart1) {
-      this.chart1.destroy();
-    }
-
-    let chart_data = false;
-    if (data) {
-      chart_data = data;
-    } else {
-      chart_data = this.chart_data;
-    }
-    let config = {
+  _bar_chart(chart_data) {
+    return  {
       type: "bar",
       data: {
         labels: chart_data.user_names,
         datasets: [
           {
-            label: "# of Votes",
+            label: "# of revenue",
             data: chart_data.amounts,
             borderWidth: 1,
           },
@@ -125,7 +112,10 @@ export class SalesCommissionDashboard extends Component {
         },
       },
     };
-    let config2 = {
+  }
+
+  _line_chart(chart_data) {
+    return {
       type: "line",
       data: {
         labels: chart_data.user_names,
@@ -158,8 +148,25 @@ export class SalesCommissionDashboard extends Component {
         },
       },
     };
-    this.chart = new Chart(this.canvasRef.el, config);
-    this.chart1 = new Chart(this.canvasRef1.el, config2);
+  }
+  renderChart(data) {
+    if (this.chart) {
+      this.chart.destroy();
+    }
+    if (this.chart1) {
+      this.chart1.destroy();
+    }
+
+    let chart_data = false;
+    if (data) {
+      chart_data = data;
+    } else {
+      chart_data = this.chart_data;
+    }
+
+
+    this.chart = new Chart(this.canvasRef.el, this._bar_chart(chart_data));
+    this.chart1 = new Chart(this.canvasRef1.el, this._line_chart(chart_data));
   }
 
   getSixRandomInts() {
@@ -242,6 +249,4 @@ export class SalesCommissionDashboard extends Component {
   }
 }
 
-registry
-  .category("actions")
-  .add("commission_dashboard", SalesCommissionDashboard);
+registry.category("actions").add("commission_dashboard", SalesCommissionDashboard);

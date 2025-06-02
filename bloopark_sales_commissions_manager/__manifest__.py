@@ -10,6 +10,8 @@
     "version": "1.0",
     "depends": ["sale_management"],
     "data": [
+        # Data
+        "data/ir_cron.xml",
         # security
         "security/group.xml",
         "security/ir.model.access.csv",

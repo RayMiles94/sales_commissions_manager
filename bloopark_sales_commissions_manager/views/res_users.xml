@@ -11,6 +11,7 @@
                 <page
           string="Sales regional manager"
           name="is_sales_regional_manager"
+          groups="bloopark_sales_commissions_manager.g_commissions_user"
         >
                     <group>
                         <field name="is_sales_regional_manager" />

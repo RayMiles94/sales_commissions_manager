@@ -25,14 +25,14 @@
 
     <menuitem
     id="sales_commissions_manager_menu1"
-    name="Commissions"
+    name="Settings"
     parent="sales_commissions_manager_root"
     sequence="3"
   />
 
     <menuitem
     id="sales_commissions_manager_menu2"
-    name="Settings"
+    name="Commissions"
     action="app_commission_action"
     parent="sales_commissions_manager_menu1"
     sequence="1"
