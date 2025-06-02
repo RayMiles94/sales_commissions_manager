@@ -79,11 +79,28 @@ The app provides a dedicated dashboard that gives users a clear overview of sale
 
 The dashboard helps sales managers and finance teams track key metrics and analyze commission data at a glance.
 
-Migration (v1.1 → v1.2)
+Migration Step (v1.1 → v1.2)
 ------------------------
 
 - The field ``fix_qty`` was renamed to ``fix_rate``.
 - Use the provided migration script in ``migrations/1.2/post-migration.py`` to transform legacy data.
+
+
+To migrate existing sales data before using the commission manager app:
+
+1. Switch to the correct version tag:
+
+   .. code-block:: bash
+
+      git checkout 18.1.2
+
+2. Restart the Odoo server with module upgrade:
+
+   .. code-block:: bash
+
+      ./odoo-bin -u bloopark_sales_commissions_manager -d your_database_name
+
+This ensures the app is correctly initialized and any existing sales are processed for commission tracking.
 
 Testing
 -------
