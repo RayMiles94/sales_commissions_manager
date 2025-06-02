@@ -6,11 +6,11 @@ class saleorder(models.Model):
 
     def action_confirm(self):
         """
-               Override the default sale order confirmation to create commission lines.
-               For each confirmed order:
-               - Find active individual commissions linked to the salesperson.
-               - Find active splitting commissions linked to the sales team.
-               - Generate commission lines using commission_factory for both cases.
+        Override the default sale order confirmation to create commission lines.
+        For each confirmed order:
+        - Find active individual commissions linked to the salesperson.
+        - Find active splitting commissions linked to the sales team.
+        - Generate commission lines using commission_factory for both cases.
         """
         res = super().action_confirm()
         line_model = self.env["app.commission.line"].sudo()
@@ -50,7 +50,7 @@ class saleorder(models.Model):
         line_model = self.env["app.commission.line"].sudo()
         app_com = self.env["app.commission"].sudo()
         self = self.sudo()
-        for order in self.search([('state', '=', 'sale')]):
+        for order in self.search([("state", "=", "sale")]):
             salesperson = order.user_id
             if not salesperson:
                 continue
@@ -89,7 +89,6 @@ class saleorder(models.Model):
                 self.create_commission_enitity(line_model, parent, order, salesperson)
                 parent = parent.parent
 
-
     def create_commission_enitity(self, com_model, commission_id, order, salesperson):
         """
         Creates a commission line entity if it does not already exist.
@@ -112,13 +111,21 @@ class saleorder(models.Model):
             category = commission_id.commission_category
             object = {}
             if category == "individual":
-                commission, rate = self.individual_factory(commission, commission_id, object, order, rate, salesperson)
+                commission, rate = self.individual_factory(
+                    commission, commission_id, object, order, rate, salesperson
+                )
             elif commission_id.commission_category == "leader":
-                commission, rate = self.leader_factory(com_model, commission, commission_id, object, rate)
+                commission, rate = self.leader_factory(
+                    com_model, commission, commission_id, object, rate
+                )
             elif commission_id.commission_category == "regional":
-                commission, rate = self.regional_factory(com_model, commission, commission_id, crm_team, object, rate)
+                commission, rate = self.regional_factory(
+                    com_model, commission, commission_id, crm_team, object, rate
+                )
             elif commission_id.commission_category == "splitting":
-                return self.splitting_factory(com_model, commission_id, exist, object, order)
+                return self.splitting_factory(
+                    com_model, commission_id, exist, object, order
+                )
             object["commission_id"] = commission_id.id
             object["sale_id"] = order.id
             object["commission_amount"] = commission
@@ -138,14 +145,16 @@ class saleorder(models.Model):
             object["commission_user_id"] = child.id
             object["sale_id"] = order.id
             object["commission_amount"] = order.amount_total * (
-                    commission_id.fix_qty / 100
+                commission_id.fix_qty / 100
             )
             object["commission_rate"] = commission_id.fix_qty
             object["reason"] = "splitting"
             exist = com_model.create(object)
         return exist
 
-    def regional_factory(self, com_model, commission, commission_id, crm_team, object, rate):
+    def regional_factory(
+        self, com_model, commission, commission_id, crm_team, object, rate
+    ):
         """
         Computes the regional manager's commission based on total commissions
         of all teams managed by that regional manager, multiplied by the fixed rate.
@@ -157,9 +166,7 @@ class saleorder(models.Model):
         totals = [
             c.commission_amount
             for t in teams
-            for c in com_model.search(
-                [("commission_user_id", "=", t.user_id.id)]
-            )
+            for c in com_model.search([("commission_user_id", "=", t.user_id.id)])
         ]
         commission = sum(totals) * (commission_id.fix_qty / 100)
         rate = commission_id.fix_qty
@@ -176,9 +183,7 @@ class saleorder(models.Model):
         totals = [
             sum(
                 line.commission_amount
-                for line in com_model.search(
-                    [("commission_user_id", "=", child.id)]
-                )
+                for line in com_model.search([("commission_user_id", "=", child.id)])
             )
             for child in commission_id.sale_team.member_ids
         ]
@@ -191,7 +196,9 @@ class saleorder(models.Model):
         )
         return commission, rate
 
-    def individual_factory(self, commission, commission_id, object, order, rate, salesperson):
+    def individual_factory(
+        self, commission, commission_id, object, order, rate, salesperson
+    ):
         """
         Calculates individual commission based on either a fixed percentage
         of total order amount or a quantity-based rate per product in the order.

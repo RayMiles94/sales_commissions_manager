@@ -9,21 +9,21 @@ class dashboard(models.AbstractModel):
 
     def get_euro_display(self, amount):
         """
-            Formats the given amount to Euro currency format with 2 decimal places.
-            """
+        Formats the given amount to Euro currency format with 2 decimal places.
+        """
         return format(self.env.ref("base.EUR").round(amount), ".2f")
 
     def get_comission_line(self):
         """
-            Returns the 'app.commission.line' model with sudo access.
-            """
+        Returns the 'app.commission.line' model with sudo access.
+        """
         return self.env["app.commission.line"].sudo()
 
     def load_data(self):
         """
-           Loads initial data for the commission dashboard including teams, team leaders,
-           regions, total sales count, total commissions, revenue, and chart data.
-           """
+        Loads initial data for the commission dashboard including teams, team leaders,
+        regions, total sales count, total commissions, revenue, and chart data.
+        """
         crm_tam = self.env["crm.team"].sudo()
         user_model = self.env["res.users"].sudo()
         json_teams = [{"id": t.id, "name": t.name} for t in crm_tam.search([])]
@@ -56,9 +56,7 @@ class dashboard(models.AbstractModel):
             user_name = (
                 r["commission_user_id"][1] if r["commission_user_id"] else "Unknown"
             )
-            amount = round(
-                r["commission_amount"] or 0.0, 2
-            )
+            amount = round(r["commission_amount"] or 0.0, 2)
             user_names.append(user_name)
             amounts.append(amount)
         return {
@@ -73,9 +71,9 @@ class dashboard(models.AbstractModel):
 
     def filter_data(self, data):
         """
-           Filters dashboard data based on filter criteria like start/end dates, role type,
-           and data type. Returns filtered sales, commissions, revenue and chart data.
-           """
+        Filters dashboard data based on filter criteria like start/end dates, role type,
+        and data type. Returns filtered sales, commissions, revenue and chart data.
+        """
         if "start" not in data:
             return {"error": "Missing attribute: start"}
         if "end" not in data:
@@ -118,8 +116,8 @@ class dashboard(models.AbstractModel):
                 amount = round(r["commission_amount"] or 0.0, 2)
                 user_names.append(user_name)
                 amounts.append(amount)
-            total_commissions = (
-                self.get_comission_line().search(total_commission_domain)
+            total_commissions = self.get_comission_line().search(
+                total_commission_domain
             )
             revenue = sum(com.commission_amount for com in total_commissions)
             return {
@@ -132,7 +130,7 @@ class dashboard(models.AbstractModel):
 
     def filter_team_lead(self, data):
         """
-            Filters commission data for team leaders based on given criteria.
+        Filters commission data for team leaders based on given criteria.
         """
         total_commission_domain = []
         if data["data_type"] == "All":
@@ -157,9 +155,7 @@ class dashboard(models.AbstractModel):
             amount = round(r["commission_amount"] or 0.0, 2)
             user_names.append(user_name)
             amounts.append(amount)
-        total_commissions = (
-            self.get_comission_line().search(total_commission_domain)
-        )
+        total_commissions = self.get_comission_line().search(total_commission_domain)
         revenue = sum(com.commission_amount for com in total_commissions)
         return {
             "total_sales_count": len(total_commissions),
@@ -170,7 +166,7 @@ class dashboard(models.AbstractModel):
 
     def filter_data_teams(self, data):
         """
-          Filters commission and sales data for teams based on given criteria.
+        Filters commission and sales data for teams based on given criteria.
         """
         sales_domain = []
         total_commission_domain = []
@@ -198,9 +194,7 @@ class dashboard(models.AbstractModel):
             user_names.append(user_name)
             amounts.append(amount)
         total_sales = self.env["sale.order"].sudo().search_count(sales_domain)
-        total_commissions = (
-            self.get_comission_line().search(total_commission_domain)
-        )
+        total_commissions = self.get_comission_line().search(total_commission_domain)
         revenue = sum(com.commission_amount for com in total_commissions)
         return {
             "total_sales_count": total_sales,
@@ -211,9 +205,9 @@ class dashboard(models.AbstractModel):
 
     def commission_read_group(self, total_commission_domain):
         """
-            Helper method to perform read_group operation on app.commission.line
-            with given domain, grouped by commission_user_id.
-            """
+        Helper method to perform read_group operation on app.commission.line
+        with given domain, grouped by commission_user_id.
+        """
         results = self.env["app.commission.line"].read_group(
             domain=[t for t in total_commission_domain],
             fields=["commission_user_id", "commission_amount:sum"],

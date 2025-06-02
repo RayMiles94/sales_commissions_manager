@@ -8,17 +8,17 @@
       <div class="col-12 col-md-6">
               <div class="card shadow-sm rounded-3">
                 <div class="card-body">
-                  <h5 class="card-title text-center"
-                  >Commission Distribution</h5>
+                  <h5
+              class="card-title text-center"
+            >Commission Distribution</h5>
                   <div class="chart-container" style="height: 300px;">
                     <canvas
-                            class="w-100 h-100"
-                            id="donutChart"
-                            t-ref="canvas"
-                    />
+                class="w-100 h-100"
+                id="donutChart"
+                t-ref="canvas"
+              />
                   </div>
-                  <p class="text-muted text-center mt-2"
-                  >By Salesperson</p>
+                  <p class="text-muted text-center mt-2">By Salesperson</p>
                 </div>
               </div>
             </div>
@@ -26,22 +26,26 @@
       <div class="col-12 col-md-6">
               <div class="card shadow-sm rounded-3">
                 <div class="card-body">
-                  <h5 class="card-title text-center">Monthly Commission Trend</h5>
+                  <h5
+              class="card-title text-center"
+            >Monthly Commission Trend</h5>
                   <div class="chart-container" style="height: 300px;">
-                    <canvas class="w-100 h-100"
-                            id="lineChart"
-                            t-ref="canvas1"
-                    />
+                    <canvas
+                class="w-100 h-100"
+                id="lineChart"
+                t-ref="canvas1"
+              />
                   </div>
-                  <p class="text-muted text-center mt-2"
-                  >Commission earnings over time</p>
+                  <p
+              class="text-muted text-center mt-2"
+            >Commission earnings over time</p>
                 </div>
               </div>
             </div>
           </div>
   </t>
 
-  <t t-name="bloopark.SummaryTitles" >
+  <t t-name="bloopark.SummaryTitles">
     <!-- Summary Titles -->
     <div class="row text-center mb-4">
             <div class="col-12 col-md-4 mb-3 mb-md-0">
@@ -62,31 +66,33 @@
           </div>
   </t>
 
-  <t t-name="bloopark.Filters" >
+  <t t-name="bloopark.Filters">
     <!-- Filters -->
     <div class="row mb-4 align-items-end g-3">
             <div class="col-12 col-md-2">
               <label class="form-label">Start Date</label>
               <input
-                      type="date"
-                      t-on-change="(ev) => this.onChangeStartDate(ev.target.value)"
-                      class="form-control"
-                      name="startDate"
-              />
+          type="date"
+          t-on-change="(ev) => this.onChangeStartDate(ev.target.value)"
+          class="form-control"
+          name="startDate"
+        />
             </div>
       <div class="col-12 col-md-2">
               <label class="form-label">End Date</label>
-        <input type="date"
-                t-on-change="(ev) => this.onChangeEndDate(ev.target.value)"
-                class="form-control"
-                name="endDate"
+        <input
+          type="date"
+          t-on-change="(ev) => this.onChangeEndDate(ev.target.value)"
+          class="form-control"
+          name="endDate"
         />
             </div>
       <div class="col-12 col-md-2">
               <label class="form-label">Role Type</label>
-        <select t-on-change="(ev) => this.onChangeType(ev.target.value)"
-                class="form-select"
-                name="commissionType"
+        <select
+          t-on-change="(ev) => this.onChangeType(ev.target.value)"
+          class="form-select"
+          name="commissionType"
         >
                 <option value="All">All Roles</option>
           <option value="Teams">Teams</option>
@@ -96,24 +102,26 @@
             </div>
       <div class="col-12 col-md-2">
               <label class="form-label"><t
-              t-esc="state.filter.role_type"
-            /></label>
-        <select t-on-change="(ev) => this.onChangeDataType(ev.target.value)"
-                class="form-select"
-                name="commissionType"
+            t-esc="state.filter.role_type"
+          /></label>
+        <select
+          t-on-change="(ev) => this.onChangeDataType(ev.target.value)"
+          class="form-select"
+          name="commissionType"
         >
                 <option value="All">All</option>
           <t t-key="d.id" t-foreach="state.datalist" t-as="d">
                   <option t-attf-value="{{ d.id }}"><span
-                  t-esc="d.name"
-                /></option>
+                t-esc="d.name"
+              /></option>
                 </t>
               </select>
             </div>
       <div class="col-12 col-md-4">
-              <button class="btn btn-primary w-100"
-                      t-on-click="() => this.UpdateDashboard()"
-              >Filter</button>
+              <button
+          class="btn btn-primary w-100"
+          t-on-click="() => this.UpdateDashboard()"
+        >Filter</button>
             </div>
           </div>
     </t>
@@ -124,7 +132,9 @@
           <div class="row mb-3">
             <div class="col-12 text-center">
               <h2 class="fw-bold">Sales Commissions Dashboard</h2>
-              <p class="text-muted">Visual breakdown of commissions across teams and time</p>
+              <p
+            class="text-muted"
+          >Visual breakdown of commissions across teams and time</p>
             </div>
           </div>
           <t t-call="bloopark.Filters" />

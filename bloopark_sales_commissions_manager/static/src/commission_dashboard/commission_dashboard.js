@@ -104,7 +104,7 @@ export class SalesCommissionDashboard extends Component {
    * @param {Object} chart_data - Chart data with labels and amounts
    */
   _bar_chart(chart_data) {
-    return  {
+    return {
       type: "bar",
       data: {
         labels: chart_data.user_names,
@@ -185,7 +185,6 @@ export class SalesCommissionDashboard extends Component {
       chart_data = this.chart_data;
     }
 
-
     this.chart = new Chart(this.canvasRef.el, this._bar_chart(chart_data));
     this.chart1 = new Chart(this.canvasRef1.el, this._line_chart(chart_data));
   }
@@ -262,8 +261,8 @@ export class SalesCommissionDashboard extends Component {
       );
       if (response.error) {
         return this.dialogService.add(WarningDialog, {
-            title: _t("Error"),
-            message: _t("problem in backend"),
+          title: _t("Error"),
+          message: _t("problem in backend"),
         });
       }
       if (response.total_sales_count) {
@@ -290,4 +289,6 @@ export class SalesCommissionDashboard extends Component {
 }
 
 // Register the component as an Odoo action named 'commission_dashboard'
-registry.category("actions").add("commission_dashboard", SalesCommissionDashboard);
+registry
+  .category("actions")
+  .add("commission_dashboard", SalesCommissionDashboard);

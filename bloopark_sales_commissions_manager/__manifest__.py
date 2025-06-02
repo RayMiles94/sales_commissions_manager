@@ -5,7 +5,7 @@
         Sales commissions manager
     """,
     "author": "Raouf jabri",
-    "website": "https://github.com/RayMiles94/bloopark",
+    "website": "https://github.com/OCA/product-attribute",
     "category": "Sales",
     "version": "1.0",
     "depends": ["sale_management"],
