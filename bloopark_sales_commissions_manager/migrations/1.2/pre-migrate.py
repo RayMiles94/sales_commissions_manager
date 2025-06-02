@@ -1,3 +1,5 @@
+# migrate field fix_qty  to fix_rate
+
 def migrate(cr, version):
     if not version:
         return

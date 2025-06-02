@@ -10,6 +10,9 @@ class dashboard(models.AbstractModel):
     def get_euro_display(self, amount):
         return format(self.env.ref("base.EUR").round(amount), ".2f")
 
+    def get_comission_line(self):
+        return self.env["app.commission.line"].sudo()
+
     def load_data(self):
         crm_tam = self.env["crm.team"].sudo()
         user_model = self.env["res.users"].sudo()
@@ -28,7 +31,7 @@ class dashboard(models.AbstractModel):
             {"id": u.id, "name": u.name} for u in user_model.search(region_domain)
         ]
         total_sales = self.env["sale.order"].sudo().search_count([])
-        total_commissions = self.env["app.commission.line"].sudo().search([])
+        total_commissions = self.get_comission_line().search([])
         revenue = sum(com.commission_amount for com in total_commissions)
 
         results = self.env["app.commission.line"].read_group(
@@ -103,7 +106,7 @@ class dashboard(models.AbstractModel):
                 user_names.append(user_name)
                 amounts.append(amount)
             total_commissions = (
-                self.env["app.commission.line"].sudo().search(total_commission_domain)
+                self.get_comission_line().search(total_commission_domain)
             )
             revenue = sum(com.commission_amount for com in total_commissions)
             return {
@@ -139,7 +142,7 @@ class dashboard(models.AbstractModel):
             user_names.append(user_name)
             amounts.append(amount)
         total_commissions = (
-            self.env["app.commission.line"].sudo().search(total_commission_domain)
+            self.get_comission_line().search(total_commission_domain)
         )
         revenue = sum(com.commission_amount for com in total_commissions)
         return {
@@ -177,7 +180,7 @@ class dashboard(models.AbstractModel):
             amounts.append(amount)
         total_sales = self.env["sale.order"].sudo().search_count(sales_domain)
         total_commissions = (
-            self.env["app.commission.line"].sudo().search(total_commission_domain)
+            self.get_comission_line().search(total_commission_domain)
         )
         revenue = sum(com.commission_amount for com in total_commissions)
         return {
