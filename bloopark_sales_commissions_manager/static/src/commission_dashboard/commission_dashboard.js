@@ -7,6 +7,14 @@ import { loadBundle } from "@web/core/assets";
 import { _t } from "@web/core/l10n/translation";
 import { WarningDialog } from "@web/core/errors/error_dialogs";
 
+/**
+ * SalesCommissionDashboard component
+ *
+ * This component displays a dashboard with sales commission data,
+ * including summary counts, charts (bar and line), and filter options.
+ * It fetches data from the backend and allows filtering by date range,
+ * role type, and data type.
+ */
 export class SalesCommissionDashboard extends Component {
   static template = "bloopark.SalesCommissionDashboard";
   static props = {
@@ -91,6 +99,10 @@ export class SalesCommissionDashboard extends Component {
     });
   }
 
+  /**
+   * Returns Chart.js config for the bar chart
+   * @param {Object} chart_data - Chart data with labels and amounts
+   */
   _bar_chart(chart_data) {
     return  {
       type: "bar",
@@ -114,6 +126,10 @@ export class SalesCommissionDashboard extends Component {
     };
   }
 
+  /**
+   * Returns Chart.js config for the line chart
+   * @param {Object} chart_data - Chart data with labels and amounts
+   */
   _line_chart(chart_data) {
     return {
       type: "line",
@@ -149,6 +165,11 @@ export class SalesCommissionDashboard extends Component {
       },
     };
   }
+
+  /**
+   * Render or re-render the charts using the given data or current chart_data state
+   * @param {Object|false} data - Chart data object or false to use existing state
+   */
   renderChart(data) {
     if (this.chart) {
       this.chart.destroy();
@@ -169,6 +190,10 @@ export class SalesCommissionDashboard extends Component {
     this.chart1 = new Chart(this.canvasRef1.el, this._line_chart(chart_data));
   }
 
+  /**
+   * Helper to generate six random integers between 1 and 55
+   * Used for testing or placeholder data
+   */
   getSixRandomInts() {
     const result = [];
     for (let i = 0; i < 6; i++) {
@@ -190,6 +215,10 @@ export class SalesCommissionDashboard extends Component {
     this.state.filter.data_type = value;
   }
 
+  /**
+   * Handler for changing role type filter
+   * Updates datalist based on selection (Teams, Team Leader, Regions)
+   */
   onChangeType(value) {
     this.state.filter.role_type = value;
     this.state.filter.data_type = "All";
@@ -209,6 +238,11 @@ export class SalesCommissionDashboard extends Component {
     }
   }
 
+  /**
+   * Called when user triggers dashboard update after setting filters.
+   * Validates date range and fetches filtered data from backend.
+   * Updates state and re-renders charts accordingly.
+   */
   async UpdateDashboard() {
     let { start, end } = this.state.filter;
     const startDate = new Date(start);
@@ -255,4 +289,5 @@ export class SalesCommissionDashboard extends Component {
   }
 }
 
+// Register the component as an Odoo action named 'commission_dashboard'
 registry.category("actions").add("commission_dashboard", SalesCommissionDashboard);

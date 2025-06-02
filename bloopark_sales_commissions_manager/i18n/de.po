@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-06-02 07:48+0000\n"
-"PO-Revision-Date: 2025-06-02 07:48+0000\n"
+"POT-Creation-Date: 2025-06-02 15:13+0000\n"
+"PO-Revision-Date: 2025-06-02 15:13+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -70,7 +70,7 @@ msgstr ""
 #. module: bloopark_sales_commissions_manager
 #. odoo-javascript
 #: code:addons/bloopark_sales_commissions_manager/static/src/commission_dashboard/commission_dashboard.xml:0
-msgid "By Salesperson or Team"
+msgid "By Salesperson"
 msgstr ""
 
 #. module: bloopark_sales_commissions_manager
@@ -144,7 +144,7 @@ msgstr ""
 
 #. module: bloopark_sales_commissions_manager
 #: model:ir.module.category,name:bloopark_sales_commissions_manager.group_sales_commissions_manager
-#: model:ir.ui.menu,name:bloopark_sales_commissions_manager.sales_commissions_manager_menu1
+#: model:ir.ui.menu,name:bloopark_sales_commissions_manager.sales_commissions_manager_menu2
 msgid "Commissions"
 msgstr ""
 
@@ -194,6 +194,12 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/bloopark_sales_commissions_manager/static/src/commission_dashboard/commission_dashboard.xml:0
 msgid "End Date"
+msgstr ""
+
+#. module: bloopark_sales_commissions_manager
+#. odoo-javascript
+#: code:addons/bloopark_sales_commissions_manager/static/src/commission_dashboard/commission_dashboard.js:0
+msgid "Error"
 msgstr ""
 
 #. module: bloopark_sales_commissions_manager
@@ -272,11 +278,6 @@ msgid "Is Follower"
 msgstr ""
 
 #. module: bloopark_sales_commissions_manager
-#: model:ir.actions.act_window,name:bloopark_sales_commissions_manager.app_commission_line_action
-msgid "Journal"
-msgstr ""
-
-#. module: bloopark_sales_commissions_manager
 #: model:ir.model,name:bloopark_sales_commissions_manager.model_account_move
 msgid "Journal Entry"
 msgstr "Journalbuchung"
@@ -296,6 +297,7 @@ msgid "Last Updated on"
 msgstr ""
 
 #. module: bloopark_sales_commissions_manager
+#: model:ir.actions.act_window,name:bloopark_sales_commissions_manager.app_commission_line_action
 #: model:ir.ui.menu,name:bloopark_sales_commissions_manager.app_commission_line_action_menu
 msgid "Ledger"
 msgstr ""
@@ -313,6 +315,11 @@ msgstr ""
 #. module: bloopark_sales_commissions_manager
 #: model:ir.model.fields,field_description:bloopark_sales_commissions_manager.field_app_commission__message_ids
 msgid "Messages"
+msgstr ""
+
+#. module: bloopark_sales_commissions_manager
+#: model:ir.actions.server,name:bloopark_sales_commissions_manager.sales_commissions_manager_cron_ir_actions_server
+msgid "Migrate existing sales records to compute commissions"
 msgstr ""
 
 #. module: bloopark_sales_commissions_manager
@@ -484,7 +491,7 @@ msgid "Sales regional manager"
 msgstr ""
 
 #. module: bloopark_sales_commissions_manager
-#: model:ir.ui.menu,name:bloopark_sales_commissions_manager.sales_commissions_manager_menu2
+#: model:ir.ui.menu,name:bloopark_sales_commissions_manager.sales_commissions_manager_menu1
 msgid "Settings"
 msgstr ""
 
@@ -593,6 +600,12 @@ msgstr ""
 #. module: bloopark_sales_commissions_manager
 #: model:ir.model.fields,field_description:bloopark_sales_commissions_manager.field_app_commission__unit_qty
 msgid "percentage per qty"
+msgstr ""
+
+#. module: bloopark_sales_commissions_manager
+#. odoo-javascript
+#: code:addons/bloopark_sales_commissions_manager/static/src/commission_dashboard/commission_dashboard.js:0
+msgid "problem in backend"
 msgstr ""
 
 #. module: bloopark_sales_commissions_manager
