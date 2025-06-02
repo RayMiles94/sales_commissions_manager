@@ -138,9 +138,9 @@ class saleorder(models.Model):
             object["commission_user_id"] = child.id
             object["sale_id"] = order.id
             object["commission_amount"] = order.amount_total * (
-                    commission_id.fix_qty / 100
+                    commission_id.fix_rate / 100
             )
-            object["commission_rate"] = commission_id.fix_qty
+            object["commission_rate"] = commission_id.fix_rate
             object["reason"] = "splitting"
             exist = com_model.create(object)
         return exist
@@ -161,8 +161,8 @@ class saleorder(models.Model):
                 [("commission_user_id", "=", t.user_id.id)]
             )
         ]
-        commission = sum(totals) * (commission_id.fix_qty / 100)
-        rate = commission_id.fix_qty
+        commission = sum(totals) * (commission_id.fix_rate / 100)
+        rate = commission_id.fix_rate
         object["commission_user_id"] = commission_id.regional_manager.id
         object["reason"] = "regional"
         return commission, rate
@@ -182,8 +182,8 @@ class saleorder(models.Model):
             )
             for child in commission_id.sale_team.member_ids
         ]
-        commission = sum(totals) * (commission_id.fix_qty / 100)
-        rate = commission_id.fix_qty
+        commission = sum(totals) * (commission_id.fix_rate / 100)
+        rate = commission_id.fix_rate
         object["commission_user_id"] = commission_id.sale_manager.id
         object["reason"] = "leader"
         object["sale_team"] = (
@@ -198,14 +198,14 @@ class saleorder(models.Model):
         """
 
         if commission_id.commission_paying_type == "fixed":
-            commission = order.amount_total * (commission_id.fix_qty / 100)
+            commission = order.amount_total * (commission_id.fix_rate / 100)
         else:
             commission = sum(
                 (line.product_uom_qty * line.price_unit)
                 * (commission_id.unit_qty / 100)
                 for line in order.order_line
             )
-        rate = commission_id.fix_qty
+        rate = commission_id.fix_rate
         object["commission_user_id"] = salesperson.id
         object["reason"] = "individual"
         object["sale_team"] = (
