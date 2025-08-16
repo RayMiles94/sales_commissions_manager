@@ -1,4 +1,4 @@
-from odoo import fields, models
+from odoo import fields, models, api
 
 
 class app_commission(models.Model):
@@ -82,6 +82,26 @@ class CommissionLine(models.Model):
     )
     reason = fields.Char(string="Reason")
     move_id = fields.Many2one(comodel_name="account.move")
+
+    @api.model
+    def refresh(self):
+        """
+        Update the commission line state and amount based on related invoice and sale.
+        """
+        for line in self:
+            if line.sale_id.invoice_ids.filtered(lambda m: m.state == 'posted'):
+                line.state = 'invoiced'
+                # Calculate commission amount
+                line.commission_amount = sum(
+                    inv.amount_total * (line.commission_rate / 100)
+                    for inv in line.sale_id.invoice_ids.filtered(lambda m: m.state == 'posted')
+                )
+                # Link the first posted invoice
+                line.move_id = line.sale_id.invoice_ids.filtered(lambda m: m.state == 'posted')[0]
+            else:
+                line.state = 'sale'
+                line.commission_amount = 0.0
+                line.move_id = False
 
 
 class app_commission_type(models.Model):

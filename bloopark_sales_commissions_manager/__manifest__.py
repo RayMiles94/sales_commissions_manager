@@ -9,6 +9,7 @@
     "category": "Sales",
     "version": "1.0",
     "depends": ["sale_management"],
+    "license":"GPL",
     "data": [
         # Data
         "data/ir_cron.xml",
