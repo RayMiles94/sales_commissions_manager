@@ -9,7 +9,9 @@ class app_commission(models.Model):
     name = fields.Char(string="Name", required=True)
     state = fields.Selection(
         name="State",
-        selection=[("draft", "Draft"), ("active", "Active"), ("done", "Done")],
+        selection=[("draft", "Draft"),
+                   ("active", "Active"),
+                   ("done", "Done")],
         default="draft",
     )
     commission_category = fields.Selection(
