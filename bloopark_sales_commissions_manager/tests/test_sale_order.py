@@ -25,11 +25,12 @@ class TestSaleOrderCommissions(TransactionCase):
 
     def test_commission_factory_calls_create_commission_entity(self):
         # Create a dummy commission record
-        commission = self.env['app.commission'].create({
+        object_to_create = {
             'name': 'Test Commission',
             'commission_category': 'individual',
             'state': 'active',
-        })
+        }
+        commission = self.env['app.commission'].create(object_to_create)
 
         line_model = self.env['app.commission.line']
 
